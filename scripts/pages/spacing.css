@@ -1,0 +1,54 @@
+/* ===== Spacing / sizing pass (applied last) ===== */
+
+/* --- hero: the wide poster used to sit UNDER the headline so the two titles collided.
+       Now: poster = softly blurred backdrop + a clean framed banner below the text. */
+.hero{min-height:0!important;background:linear-gradient(160deg,#10230e,#234d21)!important}
+.hero-image{background:#10230e!important}
+.hero-image img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;filter:blur(18px) brightness(.5) saturate(1.1)!important;transform:scale(1.15);animation:none!important}
+.hero-overlay{background:linear-gradient(90deg,rgba(16,35,14,.8),rgba(16,35,14,.35)),linear-gradient(0deg,rgba(14,28,9,.5),transparent 40%)!important}
+.hero-content{padding:76px 22px 70px!important}
+.hero-content::after{content:'';display:block;margin-top:44px;width:100%;aspect-ratio:1024/290;border-radius:22px;border:2px solid #ffe59a8c;background:url(/assets/poster.jpg) center/cover no-repeat;box-shadow:0 26px 60px #0009}
+.hero-copy{max-width:660px}
+
+/* --- one content width everywhere (same as the navbar: 1176px inside 22px gutters) --- */
+.purpose-layout,.community-layout,.contact-grid,.gallery-grid,.gal-more{width:100%;max-width:1176px!important;margin-left:auto;margin-right:auto}
+.section-title{margin-bottom:44px}
+.section-title>span{display:block;margin-bottom:6px}
+
+/* --- footer + contact social icons were mis-aligned / had a white strip --- */
+.footer-main .social-icons a,.footer-main .social-btn{display:grid;place-items:center;margin:0;width:36px;height:36px}
+.social-btn svg{display:block}
+.contact-info .social-icons{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:12px;gap:10px}
+.contact-info .social-btn{width:36px;height:36px}
+.social-icons.footer{margin-top:16px;gap:10px}
+
+/* --- tablets (≈560–900px): use the width instead of one long column --- */
+@media(min-width:560px) and (max-width:900px){
+  .program-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .donation-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+  .donation-card{padding:20px 18px}
+  .footer-main{grid-template-columns:1.2fr 1fr 1fr!important}
+  .footer-main>div:first-child{grid-column:1/-1}
+  .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contact-info>div{margin:0}
+}
+
+/* --- phones: same 16px gutter as the new pages, comfortable section rhythm --- */
+@media(max-width:700px){
+  .section{padding:56px 16px!important}
+  .nav-wrap{padding:0 16px!important}
+  .top-strip{padding:0 16px!important}
+  .footer-main{padding:42px 16px 28px!important;gap:26px!important}
+  .section-title{margin-bottom:30px}
+  .section-title h2{line-height:1.2}
+  .hero-content{padding:54px 16px 50px!important}
+  .hero-content::after{margin-top:32px;border-radius:16px}
+  .hero-actions{gap:10px}.hero-actions>*{flex:0 1 auto}
+  .hero-mini{margin-top:24px}
+  .seva-banner{padding:26px 20px}
+  footer{padding-bottom:78px}      /* room so the floating WhatsApp button never sits on the last line */
+}
+@media(max-width:420px){
+  .hero h1{font-size:44px!important}
+  .section-title h2{font-size:30px}
+}
